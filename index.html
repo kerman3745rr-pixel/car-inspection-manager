@@ -1,1 +1,156 @@
 
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت معاینه فنی</title>
+<style>
+body{margin:0;background:#eef1f5;font-family:Tahoma,Arial;color:#222}
+header{background:#b51f2a;color:white;text-align:center;padding:25px 10px}
+header h2{margin:5px}
+main{padding:15px;max-width:600px;margin:auto}
+.card{background:white;padding:16px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
+input,textarea{box-sizing:border-box;width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font:inherit}
+button{border:0;border-radius:8px;padding:12px;background:#b51f2a;color:white;font:inherit;margin:4px;cursor:pointer}
+.green{background:#16834b}
+.gray{background:#555}
+.car{text-align:center;font-size:42px}
+.item{border-bottom:1px solid #ddd;padding:12px 0}
+.small{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<div class="car">🚘</div>
+<h2>مدیریت معاینه فنی خودرو</h2>
+<div>سامانه ثبت مشتریان و یادآوری انقضا</div>
+</header>
+
+<main>
+<div class="card">
+<h3>ثبت مشخصات خودرو</h3>
+<input id="name" placeholder="نام و نام خانوادگی">
+<input id="mobile" type="tel" placeholder="شماره موبایل">
+<input id="kind" placeholder="نوع خودرو">
+<input id="car" placeholder="نام خودرو">
+<label>تاریخ انقضای معاینه فنی:</label>
+<input id="expiry" type="date">
+<label>متن پیامک:</label>
+<textarea id="message" rows="3">مالک محترم خودرو، موعد انقضای معاینه فنی خودروی شما فرا رسیده است. لطفاً جهت تمدید اقدام فرمایید.</textarea>
+<button class="green" onclick="saveCustomer()">ثبت اطلاعات مشتری</button>
+</div>
+
+<div class="card">
+<h3>آمار مشتریان</h3>
+<div id="count">تعداد مشتریان: ۰</div>
+<div id="due">یادآوری‌های فردا: ۰</div>
+<button onclick="checkReminders()">بررسی یادآوری‌ها</button>
+</div>
+
+<div class="card">
+<h3>فهرست مشتریان</h3>
+<input id="search" placeholder="جستجوی نام یا شماره موبایل" oninput="render()">
+<div id="customers"></div>
+</div>
+</main>
+
+<script>
+let customers=JSON.parse(localStorage.getItem("customers")||"[]");
+
+function save(){
+ localStorage.setItem("customers",JSON.stringify(customers));
+}
+
+function saveCustomer(){
+ let name=document.getElementById("name").value.trim();
+ let mobile=document.getElementById("mobile").value.trim();
+ let kind=document.getElementById("kind").value.trim();
+ let car=document.getElementById("car").value.trim();
+ let expiry=document.getElementById("expiry").value;
+
+ if(!name||!mobile||!expiry){
+  alert("نام، موبایل و تاریخ انقضا را وارد کنید.");
+  return;
+ }
+
+ customers.push({
+  id:Date.now(),name,mobile,kind,car,expiry,
+  message:document.getElementById("message").value
+ });
+
+ save();
+ document.getElementById("name").value="";
+ document.getElementById("mobile").value="";
+ document.getElementById("kind").value="";
+ document.getElementById("car").value="";
+ document.getElementById("expiry").value="";
+ render();
+ alert("مشتری با موفقیت ثبت شد.");
+}
+
+function sms(c){
+ let body=encodeURIComponent(c.message);
+ location.href="sms:"+c.mobile+"?body="+body;
+}
+
+function removeCustomer(id){
+ if(confirm("این مشتری حذف شود؟")){
+  customers=customers.filter(c=>c.id!==id);
+  save();render();
+ }
+}
+
+function render(){
+ let q=document.getElementById("search").value.trim();
+ let list=customers.filter(c=>
+  (c.name+c.mobile+c.car).includes(q)
+ );
+ document.getElementById("customers").innerHTML=list.map(c=>`
+ <div class="item">
+ <b>${escapeHtml(c.name)}</b>
+ <div>موبایل: ${escapeHtml(c.mobile)}</div>
+ <div>خودرو: ${escapeHtml(c.kind)} ${escapeHtml(c.car)}</div>
+ <div>انقضا: ${persianDate(c.expiry)}</div>
+ <button class="green" onclick="smsById(${c.id})">ارسال پیامک</button>
+ <button class="gray" onclick="removeCustomer(${c.id})">حذف</button>
+ </div>
+ `).join("")||"مشتری ثبت نشده است.";
+ document.getElementById("count").innerText="تعداد مشتریان: "+customers.length;
+}
+
+function smsById(id){
+ let c=customers.find(x=>x.id===id);
+ if(c)sms(c);
+}
+
+function persianDate(d){
+ if(!d)return "";
+ return new Intl.DateTimeFormat("fa-IR-u-ca-persian").format(new Date(d+"T12:00:00"));
+}
+
+function escapeHtml(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function checkReminders(){
+ let tomorrow=new Date();
+ tomorrow.setDate(tomorrow.getDate()+1);
+ let target=tomorrow.getFullYear()+"-"+String(tomorrow.getMonth()+1).padStart(2,"0")+"-"+String(tomorrow.getDate()).padStart(2,"0");
+ let due=customers.filter(c=>c.expiry===target);
+ document.getElementById("due").innerText="یادآوری‌های فردا: "+due.length;
+ if(due.length){
+  alert("تعداد "+due.length+" خودرو فردا منقضی می‌شوند. برای ارسال پیامک، دکمه پیامک هر مشتری را بزنید.");
+ }else{
+  alert("موردی برای یادآوری فردا وجود ندارد.");
+ }
+}
+
+render();
+checkReminders();
+</script>
+</body>
+</html>

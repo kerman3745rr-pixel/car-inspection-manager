@@ -1,24 +1,31 @@
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مدیریت معاینه فنی</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدیریت معاینه فنی خودرو</title>
 <style>
+*{box-sizing:border-box}
 body{margin:0;background:#eef1f5;font-family:Tahoma,Arial;color:#222}
-header{background:#b51f2a;color:white;text-align:center;padding:25px 10px}
-header h2{margin:5px}
-main{padding:15px;max-width:600px;margin:auto}
-.card{background:white;padding:16px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
-input,textarea{box-sizing:border-box;width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font:inherit}
-button{border:0;border-radius:8px;padding:12px;background:#b51f2a;color:white;font:inherit;margin:4px;cursor:pointer}
+header{background:#b51f2a;color:white;text-align:center;padding:24px 12px}
+header h2{margin:12px 0}
+.car{font-size:48px}
+main{max-width:650px;margin:auto;padding:14px}
+.card{background:white;padding:17px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 9px #ddd}
+h3{margin-top:5px}
+input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:9px;font:inherit}
+textarea{resize:vertical}
+button{border:0;border-radius:8px;padding:12px;margin:4px;background:#b51f2a;color:white;font:inherit}
 .green{background:#16834b}
 .gray{background:#555}
-.car{text-align:center;font-size:42px}
-.item{border-bottom:1px solid #ddd;padding:12px 0}
-.small{font-size:13px;color:#666}
+.blue{background:#2365a5}
+.red{background:#a51c26}
+.item{border-bottom:1px solid #ddd;padding:13px 0;line-height:2}
+.small{font-size:12px;color:#666}
+.stat{font-size:15px;margin:8px 0}
+.actions{display:flex;flex-wrap:wrap}
+.actions button{flex:1}
 </style>
 </head>
 <body>
@@ -30,69 +37,154 @@ button{border:0;border-radius:8px;padding:12px;background:#b51f2a;color:white;fo
 
 <main>
 <div class="card">
-<h3>ثبت مشخصات خودرو</h3>
+<h3 id="formTitle">ثبت مشخصات خودرو</h3>
 <input id="name" placeholder="نام و نام خانوادگی">
-<input id="mobile" type="tel" placeholder="شماره موبایل">
+<input id="mobile" type="tel" inputmode="tel" placeholder="شماره موبایل">
 <input id="kind" placeholder="نوع خودرو">
 <input id="car" placeholder="نام خودرو">
-<label>تاریخ انقضای معاینه فنی:</label>
-<input id="expiry" type="date">
+
+<label>تاریخ انقضای معاینه فنی (شمسی):</label>
+<input id="expiry" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۱۵" maxlength="10">
+
 <label>متن پیامک:</label>
-<textarea id="message" rows="3">مالک محترم خودرو، موعد انقضای معاینه فنی خودروی شما فرا رسیده است. لطفاً جهت تمدید اقدام فرمایید.</textarea>
+<textarea id="message" rows="4">مالک محترم، موعد انقضای معاینه فنی خودروی شما فرا رسیده است. لطفاً جهت تمدید اقدام فرمایید.</textarea>
+
 <button class="green" onclick="saveCustomer()">ثبت اطلاعات مشتری</button>
+<button class="gray" onclick="cancelEdit()" id="cancelEdit" style="display:none">لغو ویرایش</button>
 </div>
 
 <div class="card">
 <h3>آمار مشتریان</h3>
-<div id="count">تعداد مشتریان: ۰</div>
-<div id="due">یادآوری‌های فردا: ۰</div>
-<button onclick="checkReminders()">بررسی یادآوری‌ها</button>
+<div class="stat" id="count">تعداد مشتریان: ۰</div>
+<div class="stat" id="due">موارد دارای انقضای فردا: ۰</div>
+<button class="blue" onclick="checkReminders()">بررسی یادآوری‌ها</button>
 </div>
 
 <div class="card">
 <h3>فهرست مشتریان</h3>
-<input id="search" placeholder="جستجوی نام یا شماره موبایل" oninput="render()">
+<input id="search" placeholder="جستجوی نام، موبایل یا خودرو" oninput="render()">
 <div id="customers"></div>
+</div>
+
+<div class="card">
+<h3>پشتیبان‌گیری اطلاعات</h3>
+<p class="small">برای جلوگیری از ازدست‌رفتن اطلاعات، مرتباً نسخه پشتیبان تهیه کنید.</p>
+<button class="blue" onclick="backup()">دریافت فایل پشتیبان</button>
+<label>بازیابی فایل پشتیبان:</label>
+<input type="file" id="backupFile" accept=".json,application/json">
+<button class="green" onclick="restoreBackup()">بازیابی اطلاعات</button>
 </div>
 </main>
 
 <script>
-let customers=JSON.parse(localStorage.getItem("customers")||"[]");
+const KEY="customers";
+let customers=JSON.parse(localStorage.getItem(KEY)||"[]");
+let editingId=null;
+
+function digits(s){
+ return String(s).replace(/[۰-۹٠-٩]/g,d=>{
+  const p="۰۱۲۳۴۵۶۷۸۹".indexOf(d);
+  if(p>=0)return String(p);
+  return String("٠١٢٣٤٥٦٧٨٩".indexOf(d));
+ });
+}
+
+function normalizeJalali(s){
+ s=digits(s).trim().replace(/-/g,"/").replace(/\s/g,"");
+ let m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+ if(!m)return null;
+ let y=+m[1],mo=+m[2],d=+m[3];
+ if(y<1300||y>1500||mo<1||mo>12||d<1||d>(mo<=6?31:mo<=11?30:30))return null;
+ return y+"/"+String(mo).padStart(2,"0")+"/"+String(d).padStart(2,"0");
+}
+
+const jalaliFormatter=new Intl.DateTimeFormat("en-u-ca-persian",{
+ year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"
+});
+
+function jalaliParts(date){
+ let p={};
+ jalaliFormatter.formatToParts(date).forEach(x=>p[x.type]=x.value);
+ return {y:+p.year,m:+p.month,d:+p.day};
+}
+
+function jalaliToISO(value){
+ let j=normalizeJalali(value);
+ if(!j)return null;
+ let a=j.split("/").map(Number);
+ let start=Date.UTC(a[0]+621,0,1);
+ let end=Date.UTC(a[0]+623,0,1);
+ for(let t=start;t<end;t+=86400000){
+  let p=jalaliParts(new Date(t));
+  if(p.y===a[0]&&p.m===a[1]&&p.d===a[2]){
+   let dt=new Date(t);
+   return dt.getUTCFullYear()+"-"+String(dt.getUTCMonth()+1).padStart(2,"0")+"-"+String(dt.getUTCDate()).padStart(2,"0");
+  }
+ }
+ return null;
+}
+
+function isoToJalali(s){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return s||"";
+ let a=s.split("-").map(Number);
+ let p=jalaliParts(new Date(Date.UTC(a[0],a[1]-1,a[2])));
+ return p.y+"/"+String(p.m).padStart(2,"0")+"/"+String(p.d).padStart(2,"0");
+}
 
 function save(){
- localStorage.setItem("customers",JSON.stringify(customers));
+ localStorage.setItem(KEY,JSON.stringify(customers));
 }
 
 function saveCustomer(){
  let name=document.getElementById("name").value.trim();
- let mobile=document.getElementById("mobile").value.trim();
+ let mobile=digits(document.getElementById("mobile").value).trim();
  let kind=document.getElementById("kind").value.trim();
  let car=document.getElementById("car").value.trim();
- let expiry=document.getElementById("expiry").value;
+ let jdate=normalizeJalali(document.getElementById("expiry").value);
+ let expiry=jdate?jalaliToISO(jdate):null;
+ let message=document.getElementById("message").value.trim();
 
  if(!name||!mobile||!expiry){
-  alert("نام، موبایل و تاریخ انقضا را وارد کنید.");
+  alert("نام، شماره موبایل و تاریخ شمسی معتبر را وارد کنید.");
   return;
  }
 
- customers.push({
-  id:Date.now(),name,mobile,kind,car,expiry,
-  message:document.getElementById("message").value
- });
+ let data={name,mobile,kind,car,expiry,jalaliDate:jdate,message};
+
+ if(editingId!==null){
+  customers=customers.map(c=>c.id===editingId?{...c,...data}:c);
+ }else{
+  customers.push({id:Date.now(),...data});
+ }
 
  save();
- document.getElementById("name").value="";
- document.getElementById("mobile").value="";
- document.getElementById("kind").value="";
- document.getElementById("car").value="";
- document.getElementById("expiry").value="";
+ clearForm();
  render();
- alert("مشتری با موفقیت ثبت شد.");
+ alert("اطلاعات با موفقیت ذخیره شد.");
 }
 
-function sms(c){
- let body=encodeURIComponent(c.message);
- location.href="sms:"+c.mobile+"?body="+body;
+function clearForm(){
+ ["name","mobile","kind","car","expiry"].forEach(id=>document.getElementById(id).value="");
+ editingId=null;
+ document.getElementById("formTitle").innerText="ثبت مشخصات خودرو";
+ document.getElementById("cancelEdit").style.display="none";
+}
+
+function cancelEdit(){clearForm();}
+
+function editCustomer(id){
+ let c=customers.find(x=>x.id===id);
+ if(!c)return;
+ editingId=id;
+ document.getElementById("name").value=c.name||"";
+ document.getElementById("mobile").value=c.mobile||"";
+ document.getElementById("kind").value=c.kind||"";
+ document.getElementById("car").value=c.car||"";
+ document.getElementById("expiry").value=c.jalaliDate||isoToJalali(c.expiry);
+ document.getElementById("message").value=c.message||"";
+ document.getElementById("formTitle").innerText="ویرایش مشخصات مشتری";
+ document.getElementById("cancelEdit").style.display="inline-block";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function removeCustomer(id){
@@ -102,55 +194,85 @@ function removeCustomer(id){
  }
 }
 
-function render(){
- let q=document.getElementById("search").value.trim();
- let list=customers.filter(c=>
-  (c.name+c.mobile+c.car).includes(q)
- );
- document.getElementById("customers").innerHTML=list.map(c=>`
- <div class="item">
- <b>${escapeHtml(c.name)}</b>
- <div>موبایل: ${escapeHtml(c.mobile)}</div>
- <div>خودرو: ${escapeHtml(c.kind)} ${escapeHtml(c.car)}</div>
- <div>انقضا: ${persianDate(c.expiry)}</div>
- <button class="green" onclick="smsById(${c.id})">ارسال پیامک</button>
- <button class="gray" onclick="removeCustomer(${c.id})">حذف</button>
- </div>
- `).join("")||"مشتری ثبت نشده است.";
- document.getElementById("count").innerText="تعداد مشتریان: "+customers.length;
-}
-
-function smsById(id){
+function sms(id){
  let c=customers.find(x=>x.id===id);
- if(c)sms(c);
+ if(!c)return;
+ let body=encodeURIComponent(c.message||"مالک محترم، موعد معاینه فنی خودروی شما فرا رسیده است.");
+ location.href="sms:"+c.mobile+"?body="+body;
 }
 
-function persianDate(d){
- if(!d)return "";
- return new Intl.DateTimeFormat("fa-IR-u-ca-persian").format(new Date(d+"T12:00:00"));
-}
-
-function escapeHtml(s){
- return String(s||"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function tomorrowJalali(){
+ let now=new Date();
+ let tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,12);
+ return jalaliParts(new Date(Date.UTC(tomorrow.getFullYear(),tomorrow.getMonth(),tomorrow.getDate())));
 }
 
 function checkReminders(){
- let tomorrow=new Date();
- tomorrow.setDate(tomorrow.getDate()+1);
- let target=tomorrow.getFullYear()+"-"+String(tomorrow.getMonth()+1).padStart(2,"0")+"-"+String(tomorrow.getDate()).padStart(2,"0");
- let due=customers.filter(c=>c.expiry===target);
- document.getElementById("due").innerText="یادآوری‌های فردا: "+due.length;
+ let p=tomorrowJalali();
+ let target=p.y+"/"+String(p.m).padStart(2,"0")+"/"+String(p.d).padStart(2,"0");
+ let due=customers.filter(c=>(c.jalaliDate||isoToJalali(c.expiry))===target);
+ document.getElementById("due").innerText="موارد دارای انقضای فردا: "+due.length;
  if(due.length){
-  alert("تعداد "+due.length+" خودرو فردا منقضی می‌شوند. برای ارسال پیامک، دکمه پیامک هر مشتری را بزنید.");
+  alert("تعداد "+due.length+" خودرو فردا منقضی می‌شوند. برای ارسال پیامک، دکمه پیامک هر مشتری را انتخاب کنید.");
  }else{
   alert("موردی برای یادآوری فردا وجود ندارد.");
  }
 }
 
+function render(){
+ let q=document.getElementById("search").value.trim().toLowerCase();
+ let list=customers.filter(c=>
+  ((c.name||"")+(c.mobile||"")+(c.car||"")+(c.kind||"")).toLowerCase().includes(q)
+ );
+ document.getElementById("customers").innerHTML=list.map(c=>`
+ <div class="item">
+ <b>${esc(c.name)}</b><br>
+ موبایل: ${esc(c.mobile)}<br>
+ خودرو: ${esc(c.kind)} ${esc(c.car)}<br>
+ تاریخ انقضا: ${esc(c.jalaliDate||isoToJalali(c.expiry))}
+ <div class="actions">
+ <button class="green" onclick="sms(${c.id})">پیامک</button>
+ <button class="blue" onclick="editCustomer(${c.id})">ویرایش</button>
+ <button class="gray" onclick="removeCustomer(${c.id})">حذف</button>
+ </div>
+ </div>`).join("")||"مشتری ثبت نشده است.";
+ document.getElementById("count").innerText="تعداد مشتریان: "+customers.length;
+}
+
+function esc(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function backup(){
+ let blob=new Blob([JSON.stringify(customers,null,2)],{type:"application/json"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;
+ a.download="backup-customers.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function restoreBackup(){
+ let file=document.getElementById("backupFile").files[0];
+ if(!file){alert("ابتدا فایل پشتیبان را انتخاب کنید.");return;}
+ let reader=new FileReader();
+ reader.onload=function(){
+  try{
+   let data=JSON.parse(reader.result);
+   if(!Array.isArray(data))throw new Error();
+   if(!confirm("اطلاعات فعلی با اطلاعات فایل جایگزین شود؟"))return;
+   customers=data;
+   save();render();
+   alert("اطلاعات بازیابی شد.");
+  }catch(e){alert("فایل پشتیبان معتبر نیست.");}
+ };
+ reader.readAsText(file);
+}
+
 render();
-checkReminders();
 </script>
 </body>
 </html>

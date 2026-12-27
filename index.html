@@ -3,107 +3,131 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171717">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151515">
 <title>مدیریت معاینه فنی خودرو</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#111;color:#fff;
- font-family:Tahoma,Arial,sans-serif;
- padding:14px;line-height:1.8
+ margin:0;padding:12px;background:#111;color:white;
+ font-family:Tahoma,Arial,sans-serif;line-height:1.8
 }
 .container{max-width:650px;margin:auto}
 .header{
- background:linear-gradient(135deg,#520000,#bd1010,#171717);
- border:1px solid #ff4242;border-radius:22px;
- padding:20px;text-align:center;
- box-shadow:0 8px 25px #000
+ min-height:220px;border-radius:20px;overflow:hidden;
+ position:relative;
+ background:
+ linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),
+ url('inspection-bg.jpg') center/cover,
+ linear-gradient(135deg,#650000,#111);
+ border:2px solid #c90016;
+ padding:20px;text-align:center
 }
-.car{width:100%;height:125px;margin:5px auto}
-.header h2{margin:5px 0;color:white}
-.header p{margin:0;color:#ffd5d5;font-size:12px}
+.header h2{font-size:24px;color:#ff3434;margin:0}
+.header p{font-size:12px}
+.hero-car{font-size:75px;margin-top:10px}
 .panel{
- background:#202020;border:1px solid #393939;
- border-radius:17px;padding:16px;margin-top:15px
+ background:linear-gradient(145deg,#292929,#101010);
+ border:1px solid #555;border-radius:17px;
+ padding:15px;margin-top:14px
 }
-h3{color:#ff5252;margin:0 0 12px}
-label{display:block;color:#ddd;font-size:13px;margin-top:10px}
-input,textarea,select{
+h3{color:#ff4141;margin:0 0 12px}
+label{display:block;font-size:13px;margin-top:11px;color:#eee}
+input,select,textarea{
  width:100%;padding:12px;margin-top:5px;
- background:#303030;border:1px solid #555;
- color:white;border-radius:10px;font-size:15px;
- outline:none
+ background:#303030;color:white;border:1px solid #666;
+ border-radius:9px;font-size:15px;font-family:Tahoma
 }
-input:focus,textarea:focus{border-color:#ff3939}
 button{
  border:0;border-radius:10px;padding:12px;
- font-size:14px;font-weight:bold;cursor:pointer
+ font-weight:bold;font-size:14px;cursor:pointer
 }
-.primary{background:#d71920;color:white;width:100%;margin-top:15px}
-.secondary{background:#444;color:white}
-.green{background:#147b48;color:white}
-.danger{background:#a51c1c;color:white}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.actions button{flex:1;min-width:85px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.primary{background:#d00019;color:white;width:100%;margin-top:15px}
+.secondary{background:#555;color:white}
+.green{background:#087b49;color:white}
+.danger{background:#a50000;color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .stat{
- background:#282828;border-radius:12px;
- text-align:center;padding:12px 4px;
- border-bottom:3px solid #d71920
+ background:#262626;padding:10px 3px;text-align:center;
+ border-radius:12px;border-bottom:3px solid #d00019
 }
-.stat strong{display:block;font-size:22px;color:#ff5151}
-.stat span{font-size:11px;color:#ccc}
-.customer{
- background:#292929;padding:14px;border-radius:13px;
- margin-top:12px;border-right:4px solid #d71920
-}
-.customer p{font-size:13px;margin:4px 0;color:#ddd}
-.customer b{color:white}
-.tag{color:#ff6c6c}
-.empty{text-align:center;color:#aaa;padding:20px}
-.footer{text-align:center;color:#777;font-size:11px;margin:20px}
-.hidden{display:none}
-.search{margin-top:10px}
+.stat strong{display:block;color:#ff4444;font-size:22px}
+.stat span{font-size:11px}
 .small{font-size:11px;color:#aaa}
+.actions{display:flex;gap:6px;margin-top:10px}
+.actions button{flex:1}
+.customer{
+ background:#292929;padding:12px;margin-top:10px;
+ border-radius:12px;border-right:4px solid #d00019
+}
+.customer p{font-size:12px;margin:4px 0;color:#ddd}
+.empty{text-align:center;color:#aaa;padding:15px}
+
+/* پلاک استاندارد ایران */
+.plate{
+ direction:ltr;display:grid;
+ grid-template-columns:45px 1fr 1fr 1.5fr 1fr;
+ gap:0;align-items:stretch;
+ background:#f7f7f7;color:#111;
+ border:3px solid #aaa;border-radius:10px;
+ overflow:hidden;padding:3px;margin-top:7px
+}
+.plate-country{
+ background:#124a9c;color:white;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ font-size:10px;font-weight:bold
+}
+.plate-cell{
+ min-width:0;border-left:1px solid #777;
+ display:flex;align-items:center;justify-content:center
+}
+.plate-cell input,.plate-cell select{
+ background:transparent;color:#111;
+ border:0;border-radius:0;text-align:center;
+ font-size:21px;font-weight:bold;
+ padding:7px 1px;margin:0;width:100%;
+ min-width:0;height:53px;
+ font-family:Tahoma
+}
+.plate-cell select{appearance:auto}
+.plate-cell input::placeholder{color:#aaa}
+.plate-cell input:focus,.plate-cell select:focus{outline:2px solid #b90000}
+.plate-hint{text-align:center;color:#aaa;font-size:10px;margin-top:5px}
+
+/* تاریخ با جداکننده ثابت */
+.date-box{
+ direction:ltr;display:grid;
+ grid-template-columns:1.3fr 12px .8fr 12px .8fr;
+ align-items:center;gap:3px;margin-top:5px
+}
+.date-box input{
+ text-align:center;font-size:17px;
+ font-weight:bold;padding:11px 2px;
+ direction:ltr;margin:0;min-width:0
+}
+.slash{text-align:center;font-size:22px;color:#ff4545}
+.footer{text-align:center;color:#777;font-size:11px;padding:20px}
 </style>
 </head>
-
 <body>
 <div class="container">
 
 <header class="header">
-<svg class="car" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
-  <stop stop-color="#ff7777"/>
-  <stop offset="1" stop-color="#a90000"/>
- </linearGradient>
-</defs>
-<path d="M38 91 L55 63 Q65 53 95 49 L132 18 Q143 9 165 9 L253 9 Q270 9 286 30 L324 59 L354 68 Q369 74 369 94 L367 112 L32 112 L32 99Z" fill="url(#paint)" stroke="#ffb2b2" stroke-width="3"/>
-<path d="M143 22 L166 18 L247 18 L272 48 L119 48Z" fill="#171717" stroke="#ffaaaa" stroke-width="3"/>
-<path d="M111 55 L289 55" stroke="#ffb2b2" stroke-width="2"/>
-<path d="M32 89 L368 89" stroke="#ffcccc" stroke-width="2"/>
-<circle cx="99" cy="111" r="25" fill="#111" stroke="#aaa" stroke-width="5"/>
-<circle cx="99" cy="111" r="11" fill="#888"/>
-<circle cx="302" cy="111" r="25" fill="#111" stroke="#aaa" stroke-width="5"/>
-<circle cx="302" cy="111" r="11" fill="#888"/>
-<path d="M36 77 L63 77 M342 78 L366 78" stroke="#ffe1a0" stroke-width="7" stroke-linecap="round"/>
-</svg>
-<h2>سامانه مدیریت معاینه فنی</h2>
-<p>ثبت مشتری • مدیریت خودرو • یادآوری انقضا</p>
+<h2>مدیریت معاینه فنی خودرو</h2>
+<p>ثبت مشتری | مدیریت خودرو | یادآوری انقضا</p>
+<div class="hero-car">🚘</div>
+<strong>سامانه هوشمند مدیریت خودرو</strong>
 </header>
 
 <div class="stats">
- <div class="stat"><strong id="total">۰</strong><span>کل خودروها</span></div>
- <div class="stat"><strong id="tomorrow">۰</strong><span>انقضای فردا</span></div>
- <div class="stat"><strong id="expired">۰</strong><span>منقضی شده</span></div>
+<div class="stat"><strong id="total">۰</strong><span>کل خودروها</span></div>
+<div class="stat"><strong id="tomorrow">۰</strong><span>انقضای فردا</span></div>
+<div class="stat"><strong id="expired">۰</strong><span>منقضی شده</span></div>
 </div>
 
 <section class="panel">
 <h3>➕ ثبت مشتری جدید</h3>
-
 <form id="customerForm">
 <input type="hidden" id="editId">
 
@@ -111,7 +135,7 @@ button{
 <input id="name" required placeholder="نام مشتری">
 
 <label>شماره موبایل</label>
-<input id="phone" required type="tel" inputmode="tel" placeholder="09123456789">
+<input id="phone" type="tel" inputmode="numeric" required placeholder="09123456789">
 
 <label>نوع خودرو</label>
 <select id="type">
@@ -126,32 +150,63 @@ button{
 <label>نام و مدل خودرو</label>
 <input id="model" required placeholder="مثلاً پژو ۲۰۷">
 
-<label>شماره پلاک خودرو</label>
-<input id="plate" required placeholder="مثلاً ۱۲ ب ۳۴۵ ایران ۶۷">
+<label>شماره پلاک ایران</label>
+<div class="plate">
+ <div class="plate-country">
+  <span>🇮🇷</span><b>IR</b><span>IRAN</span>
+ </div>
+ <div class="plate-cell">
+  <input id="plateLeft" inputmode="numeric" maxlength="2" placeholder="۴۵" aria-label="دو رقم سمت چپ">
+ </div>
+ <div class="plate-cell">
+  <select id="plateLetter" aria-label="حرف پلاک">
+   <option value="">حرف</option>
+   <option>الف</option><option>ب</option><option>پ</option>
+   <option>ت</option><option>ث</option><option>ج</option>
+   <option>د</option><option>ز</option><option>ژ</option>
+   <option>س</option><option>ش</option><option>ص</option>
+   <option>ط</option><option>ع</option><option>ف</option>
+   <option>ق</option><option>ک</option><option>گ</option>
+   <option>ل</option><option>م</option><option>ن</option>
+   <option>و</option><option>ه</option><option>ی</option>
+  </select>
+ </div>
+ <div class="plate-cell">
+  <input id="plateNumber" inputmode="numeric" maxlength="3" placeholder="۶۵۶" aria-label="سه رقم پلاک">
+ </div>
+ <div class="plate-cell">
+  <input id="plateRight" inputmode="numeric" maxlength="2" placeholder="۱۲" aria-label="دو رقم کد ایران">
+ </div>
+</div>
+<div class="plate-hint">نمونه: ۴۵ | ۶۵۶ | ط | ۱۲</div>
 
 <label>تاریخ انقضای معاینه فنی (شمسی)</label>
-<input id="expiry" required placeholder="۱۴۰۵/۱۲/۲۹" inputmode="numeric">
-<p class="small">تاریخ را به صورت سال/ماه/روز وارد کنید.</p>
+<div class="date-box">
+ <input id="year" inputmode="numeric" maxlength="4" placeholder="۱۴۰۵" aria-label="سال">
+ <span class="slash">/</span>
+ <input id="month" inputmode="numeric" maxlength="2" placeholder="۱۲" aria-label="ماه">
+ <span class="slash">/</span>
+ <input id="day" inputmode="numeric" maxlength="2" placeholder="۲۹" aria-label="روز">
+</div>
+<p class="small">سال / ماه / روز</p>
 
 <label>متن پیامک</label>
 <textarea id="message" rows="3">مشتری گرامی، تاریخ اعتبار معاینه فنی خودروی شما رو به پایان است. جهت تمدید مراجعه فرمایید.</textarea>
 
 <button class="primary" type="submit" id="saveBtn">ثبت اطلاعات خودرو</button>
-<button class="secondary" type="button" id="cancelBtn" style="width:100%;margin-top:8px;display:none">لغو ویرایش</button>
+<button class="secondary" type="button" id="cancelBtn" style="display:none;width:100%;margin-top:8px">لغو ویرایش</button>
 </form>
 </section>
 
 <section class="panel">
 <h3>📋 فهرست خودروها</h3>
-<input class="search" id="search" placeholder="جستجو نام، موبایل یا پلاک...">
+<input id="search" placeholder="جستجوی نام، موبایل یا پلاک...">
 <div id="customers"></div>
 </section>
 
 <section class="panel">
 <h3>🔔 یادآوری انقضا</h3>
-<p class="small">خودروهایی که فردا تاریخ انقضایشان فرا می‌رسد در این قسمت نمایش داده می‌شوند.</p>
 <div id="reminders"></div>
-<button class="secondary" style="width:100%;margin-top:12px" onclick="checkReminders()">بررسی مجدد تاریخ‌ها</button>
 </section>
 
 <section class="panel">
@@ -159,34 +214,32 @@ button{
 <button class="green" style="width:100%" onclick="backup()">دریافت نسخه پشتیبان</button>
 <label>بازیابی اطلاعات</label>
 <input type="file" id="restoreFile" accept=".json">
-<p class="small">اطلاعات در حافظه مرورگر همین گوشی ذخیره می‌شود. پاک کردن داده‌های مرورگر ممکن است باعث از دست رفتن اطلاعات شود؛ مرتب پشتیبان بگیرید.</p>
+<p class="small">اطلاعات در حافظه مرورگر ذخیره می‌شود. مرتب پشتیبان بگیرید.</p>
 </section>
 
 <div class="footer">سامانه مدیریت معاینه فنی خودرو</div>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const KEY = "customers";
-let customers = [];
-let dbReady = false;
+const $=id=>document.getElementById(id);
+const KEY="customers";
+let customers=[];
+let dbReady=true;
 
-try {
- customers = JSON.parse(localStorage.getItem(KEY) || "[]");
- if(!Array.isArray(customers)) customers=[];
- dbReady = true;
-} catch(e) {
- customers=[];
- alert("خطا در خواندن اطلاعات قبلی. قبل از ادامه، از اطلاعات نسخه پشتیبان تهیه کنید.");
+try{
+ customers=JSON.parse(localStorage.getItem(KEY)||"[]");
+ if(!Array.isArray(customers))customers=[];
+}catch(e){
+ dbReady=false;
+ alert("خطا در خواندن اطلاعات قبلی.");
 }
 
 function saveData(){
- if(!dbReady) return false;
- try {
+ try{
   localStorage.setItem(KEY,JSON.stringify(customers));
   return true;
- } catch(e) {
-  alert("فضای ذخیره‌سازی کافی نیست.");
+ }catch(e){
+  alert("ذخیره اطلاعات انجام نشد.");
   return false;
  }
 }
@@ -196,45 +249,61 @@ function digits(s){
  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 }
 
-function todayJalali(){
- const parts=new Intl.DateTimeFormat("en-US-u-ca-persian",{
+function fa(s){
+ return String(s).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function today(){
+ let p=new Intl.DateTimeFormat("en-US-u-ca-persian",{
   year:"numeric",month:"2-digit",day:"2-digit"
  }).formatToParts(new Date());
- const get=t=>parts.find(p=>p.type===t).value;
- return [get("year"),get("month"),get("day")].join("/");
+ let g=t=>p.find(x=>x.type===t).value;
+ return g("year")+"/"+g("month")+"/"+g("day");
 }
 
-function normalizeDate(v){
- let s=digits(v).replace(/-/g,"/").trim();
- let a=s.split("/");
- if(a.length!==3) return null;
- let y=Number(a[0]),m=Number(a[1]),d=Number(a[2]);
- if(y<1300 || y>1500 || m<1 || m>12 || d<1 || d>31) return null;
- let leap=[1391,1395,1399,1403,1408,1412,1416,1420,1425,1429,1433,1437,1442,1446,1450,1454,1459,1463,1467,1471,1476,1480,1484,1488,1493,1497].includes(y);
- if(m<=6 && d>31) return null;
- if(m>=7 && m<=11 && d>30) return null;
- if(m===12 && d>(leap?30:29)) return null;
- return String(y).padStart(4,"0")+"/"+String(m).padStart(2,"0")+"/"+String(d).padStart(2,"0");
-}
-
-function updateStats(){
- const today=todayJalali();
- const tomorrow=new Date();
- tomorrow.setDate(tomorrow.getDate()+1);
- const p=new Intl.DateTimeFormat("en-US-u-ca-persian",{
+function dateTomorrow(){
+ let d=new Date();d.setDate(d.getDate()+1);
+ let p=new Intl.DateTimeFormat("en-US-u-ca-persian",{
   year:"numeric",month:"2-digit",day:"2-digit"
- }).formatToParts(tomorrow);
- const get=t=>p.find(x=>x.type===t).value;
- const next=[get("year"),get("month"),get("day")].join("/");
- $("total").textContent=customers.length.toLocaleString("fa-IR");
- $("tomorrow").textContent=customers.filter(c=>c.expiry===next).length.toLocaleString("fa-IR");
- $("expired").textContent=customers.filter(c=>c.expiry<today).length.toLocaleString("fa-IR");
+ }).formatToParts(d);
+ let g=t=>p.find(x=>x.type===t).value;
+ return g("year")+"/"+g("month")+"/"+g("day");
+}
+
+function expiryValue(){
+ let y=digits($("year").value);
+ let m=digits($("month").value);
+ let d=digits($("day").value);
+ if(!/^\d{4}$/.test(y)||!/^\d{1,2}$/.test(m)||!/^\d{1,2}$/.test(d))return null;
+ y=Number(y);m=Number(m);d=Number(d);
+ if(y<1300||y>1500||m<1||m>12||d<1)return null;
+ let leap=[1391,1395,1399,1403,1408,1412,1416,1420,1425,1429,1433,1437,1442,1446,1450,1454,1459,1463,1467,1471,1476,1480,1484,1488,1493,1497].includes(y);
+ let max=m<=6?31:m<=11?30:(leap?30:29);
+ if(d>max)return null;
+ return y+"/"+String(m).padStart(2,"0")+"/"+String(d).padStart(2,"0");
+}
+
+function plateValue(){
+ const left=digits($("plateLeft").value);
+ const number=digits($("plateNumber").value);
+ const right=digits($("plateRight").value);
+ const letter=$("plateLetter").value;
+ if(!/^\d{2}$/.test(left)||!/^\d{3}$/.test(number)||
+ !/^\d{2}$/.test(right)||!letter)return null;
+ return left+" "+number+" "+letter+" "+right;
 }
 
 function escapeHTML(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
+}
+
+function updateStats(){
+ const t=today(),n=dateTomorrow();
+ $("total").textContent=fa(customers.length);
+ $("tomorrow").textContent=fa(customers.filter(c=>c.expiry===n).length);
+ $("expired").textContent=fa(customers.filter(c=>c.expiry<t).length);
 }
 
 function render(){
@@ -246,75 +315,59 @@ function render(){
  <div class="customer">
  <b>${escapeHTML(c.name)}</b>
  <p>📱 موبایل: ${escapeHTML(c.phone)}</p>
- <p>🚗 خودرو: ${escapeHTML(c.type)} - ${escapeHTML(c.model)}</p>
- <p>🔢 پلاک: <span class="tag">${escapeHTML(c.plate)}</span></p>
- <p>📅 انقضا: ${escapeHTML(c.expiry)}</p>
+ <p>🚘 خودرو: ${escapeHTML(c.type)} - ${escapeHTML(c.model)}</p>
+ <p>🔢 پلاک: ${escapeHTML(c.plate)}</p>
+ <p>📅 انقضا: ${escapeHTML(fa(c.expiry.replaceAll("/","/")))}</p>
  <div class="actions">
- <button class="green" onclick="sendSMS('${c.id}')">ارسال پیامک</button>
+ <button class="green" onclick="sendSMS('${c.id}')">پیامک</button>
  <button class="secondary" onclick="editCustomer('${c.id}')">ویرایش</button>
  <button class="danger" onclick="deleteCustomer('${c.id}')">حذف</button>
  </div>
- </div>`).join(""):'<div class="empty">هنوز خودرویی ثبت نشده است.</div>';
+ </div>`).join(""):'<div class="empty">خودرویی ثبت نشده است.</div>';
  updateStats();
  checkReminders();
 }
 
 function checkReminders(){
- const date=new Date();
- date.setDate(date.getDate()+1);
- const parts=new Intl.DateTimeFormat("en-US-u-ca-persian",{
-  year:"numeric",month:"2-digit",day:"2-digit"
- }).formatToParts(date);
- const get=t=>parts.find(p=>p.type===t).value;
- const next=[get("year"),get("month"),get("day")].join("/");
- const list=customers.filter(c=>c.expiry===next);
+ const list=customers.filter(c=>c.expiry===dateTomorrow());
  $("reminders").innerHTML=list.length?list.map(c=>`
  <div class="customer">
  <b>${escapeHTML(c.name)}</b>
- <p>${escapeHTML(c.model)} - پلاک ${escapeHTML(c.plate)}</p>
- <p>📅 انقضا: ${escapeHTML(c.expiry)}</p>
- <button class="green" style="width:100%;margin-top:8px" onclick="sendSMS('${c.id}')">ارسال پیامک یادآوری</button>
- </div>`).join(""):'<p class="empty">موردی برای یادآوری فردا وجود ندارد.</p>';
+ <p>${escapeHTML(c.model)} | پلاک ${escapeHTML(c.plate)}</p>
+ <p>تاریخ انقضا: ${escapeHTML(fa(c.expiry))}</p>
+ <button class="green" style="width:100%" onclick="sendSMS('${c.id}')">ارسال پیامک</button>
+ </div>`).join(""):'<div class="empty">یادآوری برای فردا وجود ندارد.</div>';
  updateStats();
 }
 
 $("customerForm").addEventListener("submit",e=>{
  e.preventDefault();
- const expiry=normalizeDate($("expiry").value);
- if(!expiry){
-  alert("تاریخ شمسی معتبر وارد کنید. مثال: ۱۴۰۵/۱۲/۲۹");
-  return;
- }
+ if(!dbReady){alert("ذخیره‌سازی در دسترس نیست.");return;}
+
+ const expiry=expiryValue();
+ const plate=plateValue();
  const phone=digits($("phone").value).replace(/\s/g,"");
- if(!/^09\d{9}$/.test(phone)){
-  alert("شماره موبایل باید با 09 شروع شود و ۱۱ رقم باشد.");
-  return;
- }
+
+ if(!expiry){alert("تاریخ شمسی معتبر وارد کنید.");return;}
+ if(!plate){alert("تمام خانه‌های پلاک را کامل کنید.");return;}
+ if(!/^09\d{9}$/.test(phone)){alert("شماره موبایل باید ۱۱ رقم باشد.");return;}
+
  const id=$("editId").value;
  const item={
   id:id||String(Date.now()),
   name:$("name").value.trim(),
-  phone,
-  type:$("type").value,
+  phone,type:$("type").value,
   model:$("model").value.trim(),
-  plate:$("plate").value.trim(),
-  expiry,
+  plate,expiry,
   message:$("message").value.trim()
  };
- if(!item.name||!item.model||!item.plate){
-  alert("همه اطلاعات را کامل کنید.");
-  return;
- }
+ if(!item.name||!item.model){alert("اطلاعات را کامل کنید.");return;}
+
  const old=customers;
- if(id){
-  customers=customers.map(c=>c.id===id?item:c);
- }else{
-  customers.push(item);
- }
+ customers=id?customers.map(c=>c.id===id?item:c):[...customers,item];
  if(!saveData()){customers=old;return;}
- resetForm();
- render();
- alert("اطلاعات با موفقیت ذخیره شد.");
+ resetForm();render();
+ alert("اطلاعات خودرو ذخیره شد.");
 });
 
 function resetForm(){
@@ -325,15 +378,21 @@ function resetForm(){
 }
 
 function editCustomer(id){
- const c=customers.find(x=>x.id===id);
- if(!c)return;
+ const c=customers.find(x=>x.id===id);if(!c)return;
+ const p=c.plate.split(" ");
  $("editId").value=c.id;
  $("name").value=c.name;
  $("phone").value=c.phone;
  $("type").value=c.type;
  $("model").value=c.model;
- $("plate").value=c.plate;
- $("expiry").value=c.expiry;
+ $("plateLeft").value=p[0]||"";
+ $("plateNumber").value=p[1]||"";
+ $("plateLetter").value=p[2]||"";
+ $("plateRight").value=p[3]||"";
+ const d=c.expiry.split("/");
+ $("year").value=d[0]||"";
+ $("month").value=d[1]||"";
+ $("day").value=d[2]||"";
  $("message").value=c.message||"";
  $("saveBtn").textContent="ذخیره تغییرات";
  $("cancelBtn").style.display="block";
@@ -341,56 +400,60 @@ function editCustomer(id){
 }
 
 function deleteCustomer(id){
- if(!confirm("این اطلاعات حذف شود؟"))return;
+ if(!confirm("این خودرو حذف شود؟"))return;
  const old=customers;
  customers=customers.filter(c=>c.id!==id);
  if(!saveData()){customers=old;return;}
  render();
 }
 
-$("cancelBtn").onclick=resetForm;
-$("search").addEventListener("input",render);
-
 function sendSMS(id){
- const c=customers.find(x=>x.id===id);
- if(!c)return;
- const text=(c.message||"مشتری گرامی، اعتبار معاینه فنی خودروی شما رو به پایان است.")
+ const c=customers.find(x=>x.id===id);if(!c)return;
+ const msg=(c.message||"مشتری گرامی، اعتبار معاینه فنی خودروی شما رو به پایان است.")
  .replaceAll("{نام}",c.name)
  .replaceAll("{خودرو}",c.model)
  .replaceAll("{پلاک}",c.plate)
- .replaceAll("{تاریخ}",c.expiry);
- const url="sms:"+c.phone+"?body="+encodeURIComponent(text);
- window.location.href=url;
+ .replaceAll("{تاریخ}",fa(c.expiry));
+ location.href="sms:"+c.phone+"?body="+encodeURIComponent(msg);
 }
 
 function backup(){
  const blob=new Blob([JSON.stringify(customers,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;
- a.download="car-inspection-backup.json";
+ a.href=url;a.download="car-inspection-backup.json";
  a.click();
  setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 
 $("restoreFile").addEventListener("change",async e=>{
- const file=e.target.files[0];
- if(!file)return;
+ const file=e.target.files[0];if(!file)return;
  try{
   const data=JSON.parse(await file.text());
   if(!Array.isArray(data)||!data.every(c=>
-   c&&c.id&&c.name&&c.phone&&c.model&&c.plate&&normalizeDate(c.expiry)
-  ))throw new Error();
+   c&&c.id&&c.name&&c.phone&&c.model&&c.plate&&c.expiry
+  ))throw Error();
   if(!confirm("اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟"))return;
-  const old=customers;
-  customers=data;
+  const old=customers;customers=data;
   if(!saveData()){customers=old;return;}
-  render();
-  alert("بازیابی اطلاعات انجام شد.");
- }catch(err){
-  alert("فایل پشتیبان معتبر نیست.");
- }
+  render();alert("بازیابی انجام شد.");
+ }catch(err){alert("فایل پشتیبان معتبر نیست.");}
  e.target.value="";
+});
+
+$("cancelBtn").onclick=resetForm;
+$("search").addEventListener("input",render);
+
+["plateLeft","plateNumber","plateRight"].forEach((id,i)=>{
+ $(id).addEventListener("input",()=>{
+  $(id).value=digits($(id).value).replace(/\D/g,"").slice(0,i===1?3:2);
+ });
+});
+
+["year","month","day"].forEach((id,i)=>{
+ $(id).addEventListener("input",()=>{
+  $(id).value=digits($(id).value).replace(/\D/g,"").slice(0,[4,2,2][i]);
+ });
 });
 
 render();
